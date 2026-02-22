@@ -1,0 +1,567 @@
+/* ==================== BOUNTY SYSTEM STYLES ==================== */
+
+/* Bounty Board Container */
+.bounty-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* Individual Bounty Card */
+.bounty-card {
+    background: linear-gradient(135deg, rgba(255, 170, 0, 0.1), rgba(204, 119, 0, 0.05));
+    border: 2px solid var(--accent-warning);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.bounty-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 170, 0, 0.1),
+        transparent
+    );
+    animation: bountyShimmer 3s linear infinite;
+}
+
+@keyframes bountyShimmer {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.bounty-card:hover {
+    border-color: gold;
+    box-shadow: 0 0 40px rgba(255, 170, 0, 0.6);
+    transform: translateY(-8px) scale(1.02);
+}
+
+/* Bounty Header */
+.bounty-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.bounty-target {
+    flex: 1;
+}
+
+.bounty-wanted {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--accent-danger);
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+    text-shadow: 0 0 10px rgba(255, 34, 102, 0.5);
+}
+
+.bounty-target-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.bounty-reward {
+    text-align: right;
+    background: rgba(255, 170, 0, 0.2);
+    border: 2px solid var(--accent-warning);
+    border-radius: 8px;
+    padding: 12px 16px;
+    min-width: 140px;
+}
+
+.bounty-reward-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.bounty-reward-amount {
+    font-size: 28px;
+    font-weight: 900;
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(135deg, gold, orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+}
+
+.bounty-reward-currency {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* Bounty Info */
+.bounty-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.bounty-stat {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-secondary);
+    border-radius: 6px;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bounty-stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.bounty-stat-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Bounty Reason */
+.bounty-reason {
+    background: rgba(0, 0, 0, 0.3);
+    border-left: 3px solid var(--accent-warning);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-secondary);
+    position: relative;
+    z-index: 1;
+}
+
+/* Bounty Details Modal */
+.bounty-details {
+    max-width: 600px;
+}
+
+.bounty-poster {
+    background: linear-gradient(135deg, rgba(255, 170, 0, 0.2), rgba(204, 119, 0, 0.1));
+    border: 3px solid var(--accent-warning);
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bounty-poster::before {
+    content: '⚠️';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 48px;
+    opacity: 0.1;
+}
+
+.bounty-poster::after {
+    content: '⚠️';
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 48px;
+    opacity: 0.1;
+}
+
+.bounty-wanted-large {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--accent-danger);
+    letter-spacing: 6px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px rgba(255, 34, 102, 0.6);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.bounty-target-large {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--text-primary);
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.bounty-reward-large {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid gold;
+    border-radius: 8px;
+    padding: 16px;
+    display: inline-block;
+    min-width: 200px;
+}
+
+.bounty-reward-amount-large {
+    font-size: 48px;
+    font-weight: 900;
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(135deg, gold, orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.bounty-reward-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.bounty-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.bounty-reason-section {
+    background: rgba(255, 170, 0, 0.1);
+    border: 1px solid var(--accent-warning);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.bounty-reason-section p {
+    margin-top: 8px;
+    font-style: italic;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.bounty-contributors-section {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-secondary);
+    border-radius: 8px;
+    padding: 16px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.contributor-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: rgba(0, 217, 255, 0.05);
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.contributor-item:last-child {
+    margin-bottom: 0;
+}
+
+.contributor-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.contributor-amount {
+    font-weight: 700;
+    color: var(--accent-warning);
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Bounty Actions */
+.bounty-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* Bounty Statistics */
+.bounty-stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.bounty-stat-card {
+    background: var(--bg-tertiary);
+    border: 2px solid var(--border-primary);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.bounty-stat-card:hover {
+    border-color: var(--accent-warning);
+    box-shadow: 0 0 20px rgba(255, 170, 0, 0.3);
+    transform: translateY(-4px);
+}
+
+.bounty-stat-card .stat-value {
+    font-size: 36px;
+    font-weight: 900;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--accent-warning);
+}
+
+.bounty-stat-card .stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 8px;
+}
+
+/* Bounty History */
+.bounty-history-item {
+    background: var(--bg-tertiary);
+    border-left: 4px solid var(--accent-warning);
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bounty-history-item.claimed {
+    border-left-color: var(--accent-success);
+}
+
+.bounty-history-item.expired {
+    border-left-color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.bounty-history-text {
+    flex: 1;
+    font-size: 14px;
+}
+
+.bounty-history-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 12px;
+}
+
+/* Top Bounties List */
+.top-bounties-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.top-bounty-item {
+    background: var(--bg-tertiary);
+    border: 2px solid var(--border-secondary);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.top-bounty-item:hover {
+    border-color: var(--accent-warning);
+    box-shadow: 0 0 20px rgba(255, 170, 0, 0.3);
+    transform: translateX(4px);
+}
+
+.top-bounty-rank {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--accent-warning), #cc7700);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    font-family: 'Orbitron', sans-serif;
+    margin-right: 16px;
+}
+
+.top-bounty-rank.rank-1 {
+    background: linear-gradient(135deg, gold, orange);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.top-bounty-rank.rank-2 {
+    background: linear-gradient(135deg, silver, gray);
+}
+
+.top-bounty-rank.rank-3 {
+    background: linear-gradient(135deg, #cd7f32, #b86f28);
+}
+
+.top-bounty-info {
+    flex: 1;
+}
+
+.top-bounty-target {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.top-bounty-reward {
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--accent-warning);
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Bounty Notification Badge */
+.bounty-notification {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--accent-danger), #cc1144);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 8px;
+    box-shadow: 0 0 15px rgba(255, 34, 102, 0.6);
+    border: 2px solid var(--bg-primary);
+    animation: bountyPulse 2s ease-in-out infinite;
+}
+
+@keyframes bountyPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px rgba(255, 34, 102, 0.6);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px rgba(255, 34, 102, 0.9);
+    }
+}
+
+/* Bounty Placement Form */
+.bounty-form-preview {
+    background: var(--bg-tertiary);
+    border: 2px solid var(--accent-warning);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 16px;
+}
+
+.bounty-form-preview-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.bounty-form-preview-item:not(:last-child) {
+    border-bottom: 1px solid var(--border-secondary);
+}
+
+.bounty-form-preview-total {
+    font-size: 18px;
+    font-weight: 700;
+    padding-top: 12px;
+    border-top: 2px solid var(--accent-warning);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .bounty-board {
+        grid-template-columns: 1fr;
+    }
+    
+    .bounty-header {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .bounty-reward {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .bounty-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .bounty-actions {
+        flex-direction: column;
+    }
+    
+    .bounty-actions button {
+        width: 100%;
+    }
+}
+
+/* Animation for new bounty */
+@keyframes newBountyAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(-20px);
+    }
+    60% {
+        transform: scale(1.05) translateY(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.bounty-card.new {
+    animation: newBountyAppear 0.6s ease-out;
+}
+
+/* Bounty claimed effect */
+@keyframes bountyClaimed {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 50px gold;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+.bounty-card.claimed {
+    animation: bountyClaimed 0.8s ease-out forwards;
+}

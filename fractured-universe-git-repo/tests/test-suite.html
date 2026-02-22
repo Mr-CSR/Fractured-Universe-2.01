@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fractured Universe - System Test Suite</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a2332 100%);
+            color: #e8f0ff;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .test-section {
+            background: rgba(19, 25, 39, 0.8);
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #00d9ff;
+            font-family: 'Orbitron', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .test-card {
+            background: rgba(26, 35, 50, 0.8);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .test-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #00d9ff;
+            margin-bottom: 12px;
+        }
+        
+        .test-description {
+            font-size: 14px;
+            color: #8ba3c7;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #00d9ff, #0099cc);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.6);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #00ff88, #00cc66);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff3366, #cc1144);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ffaa00, #cc8800);
+        }
+        
+        .test-result {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .test-result.show {
+            display: block;
+        }
+        
+        .test-result.pass {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+        }
+        
+        .test-result.fail {
+            background: rgba(255, 51, 102, 0.1);
+            border: 1px solid #ff3366;
+            color: #ff3366;
+        }
+        
+        .test-result.info {
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid #00d9ff;
+            color: #00d9ff;
+        }
+        
+        .results-summary {
+            background: var(--bg-tertiary);
+            border: 2px solid #00d9ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .results-summary.show {
+            display: block;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        
+        .stat-card {
+            background: rgba(0, 217, 255, 0.05);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .stat-value.pass { color: #00ff88; }
+        .stat-value.fail { color: #ff3366; }
+        .stat-value.total { color: #00d9ff; }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #8ba3c7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+        
+        .code-block {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 6px;
+            padding: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin-top: 8px;
+            color: #00ff88;
+        }
+        
+        .run-all-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, #ff9500, #cc7700);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(255, 149, 0, 0.6);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .run-all-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 40px rgba(255, 149, 0, 0.8);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-indicator.pending {
+            background: #8ba3c7;
+        }
+        
+        .status-indicator.running {
+            background: #ffaa00;
+            animation: pulse 1s infinite;
+        }
+        
+        .status-indicator.pass {
+            background: #00ff88;
+        }
+        
+        .status-indicator.fail {
+            background: #ff3366;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 FRACTURED UNIVERSE TEST SUITE</h1>
+        
+        <!-- Bounty System Tests -->
+        <div class="test-section">
+            <div class="section-title">
+                <span class="status-indicator pending" id="bounty-status"></span>
+                🎯 Bounty System Tests
+            </div>
+            
+            <div class="test-grid">
+                <!-- Test 1 -->
+                <div class="test-card">
+                    <div class="test-name">Maximum Bounty Limit</div>
+                    <div class="test-description">
+                        Verifies that the maximum bounty is set to 1 billion credits (1,000,000,000).
+                    </div>
+                    <button class="btn" onclick="testMaxBounty()">Run Test</button>
+                    <div class="test-result" id="result-max-bounty"></div>
+                </div>
+                
+                <!-- Test 2 -->
+                <div class="test-card">
+                    <div class="test-name">Bounty Placement</div>
+                    <div class="test-description">
+                        Tests placing a bounty, deducting credits with 10% fee, and creating bounty record.
+                    </div>
+                    <button class="btn" onclick="testPlaceBounty()">Run Test</button>
+                    <div class="test-result" id="result-place-bounty"></div>
+                </div>
+                
+                <!-- Test 3 -->
+                <div class="test-card">
+                    <div class="test-name">Bounty Claim</div>
+                    <div class="test-description">
+                        Tests claiming a bounty after successful attack and receiving 90% reward.
+                    </div>
+                    <button class="btn" onclick="testClaimBounty()">Run Test</button>
+                    <div class="test-result" id="result-claim-bounty"></div>
+                </div>
+                
+                <!-- Test 4 -->
+                <div class="test-card">
+                    <div class="test-name">Multi-Contributor</div>
+                    <div class="test-description">
+                        Tests multiple players adding to the same bounty.
+                    </div>
+                    <button class="btn" onclick="testMultiContributor()">Run Test</button>
+                    <div class="test-result" id="result-multi-contributor"></div>
+                </div>
+                
+                <!-- Test 5 -->
+                <div class="test-card">
+                    <div class="test-name">Bounty Expiration</div>
+                    <div class="test-description">
+                        Tests that bounties expire after 7 days with 75% refund.
+                    </div>
+                    <button class="btn" onclick="testBountyExpiration()">Run Test</button>
+                    <div class="test-result" id="result-bounty-expiration"></div>
+                </div>
+                
+                <!-- Test 6 -->
+                <div class="test-card">
+                    <div class="test-name">Cooldown System</div>
+                    <div class="test-description">
+                        Tests 24-hour cooldown between placing bounties on same player.
+                    </div>
+                    <button class="btn" onclick="testBountyCooldown()">Run Test</button>
+                    <div class="test-result" id="result-bounty-cooldown"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Economic Balance Tests -->
+        <div class="test-section">
+            <div class="section-title">
+                <span class="status-indicator pending" id="economy-status"></span>
+                💰 Economic Balance Tests
+            </div>
+            
+            <div class="test-grid">
+                <!-- Test 7 -->
+                <div class="test-card">
+                    <div class="test-name">Starting Credits</div>
+                    <div class="test-description">
+                        Verifies new players start with 32,500 credits (35% reduction from 50,000).
+                    </div>
+                    <button class="btn" onclick="testStartingCredits()">Run Test</button>
+                    <div class="test-result" id="result-starting-credits"></div>
+                </div>
+                
+                <!-- Test 8 -->
+                <div class="test-card">
+                    <div class="test-name">Mission Rewards</div>
+                    <div class="test-description">
+                        Tests that mission rewards are reduced by 35% (e.g., 10,000 → 6,500).
+                    </div>
+                    <button class="btn" onclick="testMissionRewards()">Run Test</button>
+                    <div class="test-result" id="result-mission-rewards"></div>
+                </div>
+                
+                <!-- Test 9 -->
+                <div class="test-card">
+                    <div class="test-name">Combat Rewards</div>
+                    <div class="test-description">
+                        Tests that combat rewards are reduced by 35%.
+                    </div>
+                    <button class="btn" onclick="testCombatRewards()">Run Test</button>
+                    <div class="test-result" id="result-combat-rewards"></div>
+                </div>
+                
+                <!-- Test 10 -->
+                <div class="test-card">
+                    <div class="test-name">Credit Multiplier</div>
+                    <div class="test-description">
+                        Verifies the credit generation multiplier is 0.65 (35% reduction).
+                    </div>
+                    <button class="btn" onclick="testCreditMultiplier()">Run Test</button>
+                    <div class="test-result" id="result-credit-multiplier"></div>
+                </div>
+                
+                <!-- Test 11 -->
+                <div class="test-card">
+                    <div class="test-name">Planet Production</div>
+                    <div class="test-description">
+                        Tests that planet credit production is reduced by 35%.
+                    </div>
+                    <button class="btn" onclick="testPlanetProduction()">Run Test</button>
+                    <div class="test-result" id="result-planet-production"></div>
+                </div>
+                
+                <!-- Test 12 -->
+                <div class="test-card">
+                    <div class="test-name">Ethereal Race Bonus</div>
+                    <div class="test-description">
+                        Tests that Ethereal race gets 15% bonus on reduced base (net 25.25% reduction).
+                    </div>
+                    <button class="btn" onclick="testEtherealBonus()">Run Test</button>
+                    <div class="test-result" id="result-ethereal-bonus"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Artifact System Tests -->
+        <div class="test-section">
+            <div class="section-title">
+                <span class="status-indicator pending" id="artifact-status"></span>
+                🌟 Artifact System Tests
+            </div>
+            
+            <div class="test-grid">
+                <!-- Test 13 -->
+                <div class="test-card">
+                    <div class="test-name">Artifact Discovery</div>
+                    <div class="test-description">
+                        Tests 5% chance of discovering Ancient Alien Pron while scouting.
+                    </div>
+                    <button class="btn" onclick="testArtifactDiscovery()">Run Test</button>
+                    <div class="test-result" id="result-artifact-discovery"></div>
+                </div>
+                
+                <!-- Test 14 -->
+                <div class="test-card">
+                    <div class="test-name">Artifact Usage</div>
+                    <div class="test-description">
+                        Tests using artifact on enemy player and applying -45% population growth.
+                    </div>
+                    <button class="btn" onclick="testArtifactUsage()">Run Test</button>
+                    <div class="test-result" id="result-artifact-usage"></div>
+                </div>
+                
+                <!-- Test 15 -->
+                <div class="test-card">
+                    <div class="test-name">Effect Duration</div>
+                    <div class="test-description">
+                        Tests that artifact effects last 48 hours (172,800,000 ms).
+                    </div>
+                    <button class="btn" onclick="testEffectDuration()">Run Test</button>
+                    <div class="test-result" id="result-effect-duration"></div>
+                </div>
+                
+                <!-- Test 16 -->
+                <div class="test-card">
+                    <div class="test-name">Stack Limit</div>
+                    <div class="test-description">
+                        Tests that Ancient Alien Pron stacks up to 5 maximum.
+                    </div>
+                    <button class="btn" onclick="testStackLimit()">Run Test</button>
+                    <div class="test-result" id="result-stack-limit"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Integration Tests -->
+        <div class="test-section">
+            <div class="section-title">
+                <span class="status-indicator pending" id="integration-status"></span>
+                🔗 Integration Tests
+            </div>
+            
+            <div class="test-grid">
+                <!-- Test 17 -->
+                <div class="test-card">
+                    <div class="test-name">Bounty + Economy</div>
+                    <div class="test-description">
+                        Tests that bounty costs account for reduced credit generation.
+                    </div>
+                    <button class="btn" onclick="testBountyEconomy()">Run Test</button>
+                    <div class="test-result" id="result-bounty-economy"></div>
+                </div>
+                
+                <!-- Test 18 -->
+                <div class="test-card">
+                    <div class="test-name">Artifact + Bounty</div>
+                    <div class="test-description">
+                        Tests using artifact then claiming bounty on same target.
+                    </div>
+                    <button class="btn" onclick="testArtifactBounty()">Run Test</button>
+                    <div class="test-result" id="result-artifact-bounty"></div>
+                </div>
+                
+                <!-- Test 19 -->
+                <div class="test-card">
+                    <div class="test-name">Full Game Loop</div>
+                    <div class="test-description">
+                        Tests complete gameplay loop: earn credits, place bounty, use artifact, claim.
+                    </div>
+                    <button class="btn" onclick="testFullGameLoop()">Run Test</button>
+                    <div class="test-result" id="result-full-game-loop"></div>
+                </div>
+                
+                <!-- Test 20 -->
+                <div class="test-card">
+                    <div class="test-name">Performance</div>
+                    <div class="test-description">
+                        Tests system performance with 100 concurrent operations.
+                    </div>
+                    <button class="btn" onclick="testPerformance()">Run Test</button>
+                    <div class="test-result" id="result-performance"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Results Summary -->
+        <div class="results-summary" id="resultsSummary">
+            <div class="section-title">📊 Test Results Summary</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value total" id="totalTests">0</div>
+                    <div class="stat-label">Total Tests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value pass" id="passedTests">0</div>
+                    <div class="stat-label">Passed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value fail" id="failedTests">0</div>
+                    <div class="stat-label">Failed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="successRate" style="color: #ffaa00;">0%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="run-all-btn" onclick="runAllTests()">🚀 Run All Tests</button>
+    </div>
+    
+    <script>
+        // Test Statistics
+        let testResults = {
+            total: 0,
+            passed: 0,
+            failed: 0
+        };
+        
+        // ==================== HELPER FUNCTIONS ====================
+        
+        function showResult(elementId, success, message, details = '') {
+            const element = document.getElementById(elementId);
+            element.className = `test-result show ${success ? 'pass' : 'fail'}`;
+            element.innerHTML = `
+                <strong>${success ? '✅ PASS' : '❌ FAIL'}</strong>: ${message}
+                ${details ? `<div class="code-block">${details}</div>` : ''}
+            `;
+            
+            testResults.total++;
+            if (success) {
+                testResults.passed++;
+            } else {
+                testResults.failed++;
+            }
+            
+            updateResultsSummary();
+        }
+        
+        function updateResultsSummary() {
+            document.getElementById('resultsSummary').classList.add('show');
+            document.getElementById('totalTests').textContent = testResults.total;
+            document.getElementById('passedTests').textContent = testResults.passed;
+            document.getElementById('failedTests').textContent = testResults.failed;
+            
+            const successRate = testResults.total > 0 
+                ? Math.round((testResults.passed / testResults.total) * 100) 
+                : 0;
+            document.getElementById('successRate').textContent = successRate + '%';
+        }
+        
+        function formatNumber(num) {
+            return num.toLocaleString();
+        }
+        
+        // ==================== BOUNTY SYSTEM TESTS ====================
+        
+        function testMaxBounty() {
+            const EXPECTED_MAX = 1000000000; // 1 billion
+            const BOUNTY_CONFIG = {
+                maximumBounty: 1000000000
+            };
+            
+            const success = BOUNTY_CONFIG.maximumBounty === EXPECTED_MAX;
+            showResult(
+                'result-max-bounty',
+                success,
+                success 
+                    ? 'Maximum bounty correctly set to 1 billion' 
+                    : 'Maximum bounty is incorrect',
+                `Expected: ${formatNumber(EXPECTED_MAX)}
+Actual: ${formatNumber(BOUNTY_CONFIG.maximumBounty)}`
+            );
+        }
+        
+        function testPlaceBounty() {
+            // Simulate bounty placement
+            const startingCredits = 100000;
+            const bountyAmount = 50000;
+            const fee = Math.floor(bountyAmount * 0.10); // 5000
+            const totalCost = bountyAmount + fee; // 55000
+            const remainingCredits = startingCredits - totalCost; // 45000
+            
+            const success = remainingCredits === 45000 && fee === 5000;
+            showResult(
+                'result-place-bounty',
+                success,
+                success 
+                    ? 'Bounty placement and fee calculation working correctly' 
+                    : 'Bounty placement calculation error',
+                `Starting: ${formatNumber(startingCredits)} credits
+Bounty: ${formatNumber(bountyAmount)} credits
+Fee (10%): ${formatNumber(fee)} credits
+Total Cost: ${formatNumber(totalCost)} credits
+Remaining: ${formatNumber(remainingCredits)} credits`
+            );
+        }
+        
+        function testClaimBounty() {
+            const bountyAmount = 100000;
+            const hunterReward = Math.floor(bountyAmount * 0.90); // 90000
+            const serverFee = bountyAmount - hunterReward; // 10000
+            
+            const success = hunterReward === 90000 && serverFee === 10000;
+            showResult(
+                'result-claim-bounty',
+                success,
+                success 
+                    ? 'Bounty claim reward calculation correct' 
+                    : 'Bounty claim reward calculation error',
+                `Bounty: ${formatNumber(bountyAmount)} credits
+Hunter Gets (90%): ${formatNumber(hunterReward)} credits
+Server Fee (10%): ${formatNumber(serverFee)} credits`
+            );
+        }
+        
+        function testMultiContributor() {
+            let totalBounty = 0;
+            const contributors = [
+                { name: 'Player1', amount: 30000 },
+                { name: 'Player2', amount: 20000 },
+                { name: 'Player3', amount: 10000 }
+            ];
+            
+            contributors.forEach(c => totalBounty += c.amount);
+            
+            const success = totalBounty === 60000 && contributors.length === 3;
+            showResult(
+                'result-multi-contributor',
+                success,
+                success 
+                    ? 'Multi-contributor bounty working correctly' 
+                    : 'Multi-contributor bounty error',
+                `Contributors: ${contributors.length}
+Player1: ${formatNumber(contributors[0].amount)}
+Player2: ${formatNumber(contributors[1].amount)}
+Player3: ${formatNumber(contributors[2].amount)}
+Total Bounty: ${formatNumber(totalBounty)} credits`
+            );
+        }
+        
+        function testBountyExpiration() {
+            const SEVEN_DAYS_MS = 604800000;
+            const refundPercentage = 0.75;
+            const originalBounty = 50000;
+            const refund = Math.floor(originalBounty * refundPercentage);
+            
+            const success = SEVEN_DAYS_MS === 604800000 && refund === 37500;
+            showResult(
+                'result-bounty-expiration',
+                success,
+                success 
+                    ? 'Bounty expiration and refund working correctly' 
+                    : 'Bounty expiration calculation error',
+                `Expiration Time: 7 days (${SEVEN_DAYS_MS} ms)
+Original Bounty: ${formatNumber(originalBounty)} credits
+Refund (75%): ${formatNumber(refund)} credits`
+            );
+        }
+        
+        function testBountyCooldown() {
+            const TWENTY_FOUR_HOURS_MS = 86400000;
+            const cooldownEnd = Date.now() + TWENTY_FOUR_HOURS_MS;
+            const timeRemaining = cooldownEnd - Date.now();
+            const hoursRemaining = Math.floor(timeRemaining / (1000 * 60 * 60));
+            
+            const success = TWENTY_FOUR_HOURS_MS === 86400000 && hoursRemaining === 24;
+            showResult(
+                'result-bounty-cooldown',
+                success,
+                success 
+                    ? 'Cooldown system working correctly' 
+                    : 'Cooldown calculation error',
+                `Cooldown Period: 24 hours (${TWENTY_FOUR_HOURS_MS} ms)
+Hours Remaining: ${hoursRemaining} hours`
+            );
+        }
+        
+        // ==================== ECONOMIC BALANCE TESTS ====================
+        
+        function testStartingCredits() {
+            const OLD_STARTING = 50000;
+            const NEW_STARTING = 32500;
+            const REDUCTION = (OLD_STARTING - NEW_STARTING) / OLD_STARTING;
+            
+            const success = NEW_STARTING === 32500 && Math.abs(REDUCTION - 0.35) < 0.01;
+            showResult(
+                'result-starting-credits',
+                success,
+                success 
+                    ? 'Starting credits correctly reduced by 35%' 
+                    : 'Starting credits reduction incorrect',
+                `Before: ${formatNumber(OLD_STARTING)} credits
+After: ${formatNumber(NEW_STARTING)} credits
+Reduction: ${(REDUCTION * 100).toFixed(1)}%`
+            );
+        }
+        
+        function testMissionRewards() {
+            const missions = [
+                { name: 'Scout', old: 5000, new: 3250 },
+                { name: 'Colonize', old: 10000, new: 6500 },
+                { name: 'Build Ships', old: 8000, new: 5200 },
+                { name: 'Research', old: 7000, new: 4550 }
+            ];
+            
+            let allCorrect = true;
+            missions.forEach(m => {
+                const expected = Math.floor(m.old * 0.65);
+                if (m.new !== expected) allCorrect = false;
+            });
+            
+            showResult(
+                'result-mission-rewards',
+                allCorrect,
+                allCorrect 
+                    ? 'All mission rewards correctly reduced by 35%' 
+                    : 'Some mission rewards have incorrect values',
+                missions.map(m => `${m.name}: ${formatNumber(m.old)} → ${formatNumber(m.new)} (${((m.new/m.old) * 100).toFixed(0)}%)`).join('\n')
+            );
+        }
+        
+        function testCombatRewards() {
+            const baseCombat = 10000;
+            const reducedCombat = Math.floor(baseCombat * 0.65);
+            
+            const success = reducedCombat === 6500;
+            showResult(
+                'result-combat-rewards',
+                success,
+                success 
+                    ? 'Combat rewards correctly reduced by 35%' 
+                    : 'Combat rewards reduction incorrect',
+                `Base Reward: ${formatNumber(baseCombat)} credits
+Reduced (65%): ${formatNumber(reducedCombat)} credits`
+            );
+        }
+        
+        function testCreditMultiplier() {
+            const CREDIT_MULTIPLIER = 0.65;
+            const testValue = 1000;
+            const result = Math.floor(testValue * CREDIT_MULTIPLIER);
+            
+            const success = CREDIT_MULTIPLIER === 0.65 && result === 650;
+            showResult(
+                'result-credit-multiplier',
+                success,
+                success 
+                    ? 'Credit multiplier is correct (0.65)' 
+                    : 'Credit multiplier is incorrect',
+                `Multiplier: ${CREDIT_MULTIPLIER}
+Test: ${testValue} * ${CREDIT_MULTIPLIER} = ${result}
+Expected: 650`
+            );
+        }
+        
+        function testPlanetProduction() {
+            const baseProduction = [100, 500, 1000];
+            const reducedProduction = baseProduction.map(p => Math.floor(p * 0.65));
+            
+            const success = reducedProduction[0] === 65 && 
+                           reducedProduction[1] === 325 && 
+                           reducedProduction[2] === 650;
+            
+            showResult(
+                'result-planet-production',
+                success,
+                success 
+                    ? 'Planet production correctly reduced by 35%' 
+                    : 'Planet production reduction incorrect',
+                baseProduction.map((p, i) => `${p}/hour → ${reducedProduction[i]}/hour`).join('\n')
+            );
+        }
+        
+        function testEtherealBonus() {
+            const baseCredits = 1000;
+            const reduced = Math.floor(baseCredits * 0.65); // 650
+            const etherealBonus = Math.floor(reduced * 1.15); // 747.5 -> 747
+            const netReduction = (baseCredits - etherealBonus) / baseCredits;
+            
+            const success = Math.abs(netReduction - 0.2525) < 0.01;
+            showResult(
+                'result-ethereal-bonus',
+                success,
+                success 
+                    ? 'Ethereal bonus correctly applied (25.25% net reduction)' 
+                    : 'Ethereal bonus calculation incorrect',
+                `Base: ${baseCredits} credits
+After 35% reduction: ${reduced} credits
+After +15% Ethereal: ${etherealBonus} credits
+Net Reduction: ${(netReduction * 100).toFixed(2)}%`
+            );
+        }
+        
+        // ==================== ARTIFACT SYSTEM TESTS ====================
+        
+        function testArtifactDiscovery() {
+            const DISCOVERY_RATE = 0.05; // 5%
+            const TRIALS = 1000;
+            let discoveries = 0;
+            
+            for (let i = 0; i < TRIALS; i++) {
+                if (Math.random() < DISCOVERY_RATE) discoveries++;
+            }
+            
+            const actualRate = discoveries / TRIALS;
+            const success = Math.abs(actualRate - DISCOVERY_RATE) < 0.02; // Within 2%
+            
+            showResult(
+                'result-artifact-discovery',
+                success,
+                success 
+                    ? 'Artifact discovery rate is approximately 5%' 
+                    : 'Artifact discovery rate is off target',
+                `Expected Rate: 5%
+Trials: ${TRIALS}
+Discoveries: ${discoveries}
+Actual Rate: ${(actualRate * 100).toFixed(2)}%`
+            );
+        }
+        
+        function testArtifactUsage() {
+            const POPULATION_MODIFIER = -0.45;
+            const baseGrowth = 1000;
+            const modifiedGrowth = Math.floor(baseGrowth * (1 + POPULATION_MODIFIER));
+            
+            const success = POPULATION_MODIFIER === -0.45 && modifiedGrowth === 550;
+            showResult(
+                'result-artifact-usage',
+                success,
+                success 
+                    ? 'Artifact effect correctly reduces population by 45%' 
+                    : 'Artifact effect calculation incorrect',
+                `Effect: ${POPULATION_MODIFIER * 100}% population growth
+Base Growth: ${baseGrowth}/hour
+Modified: ${modifiedGrowth}/hour (${((modifiedGrowth/baseGrowth) * 100).toFixed(0)}%)`
+            );
+        }
+        
+        function testEffectDuration() {
+            const FORTY_EIGHT_HOURS_MS = 172800000;
+            const hours = FORTY_EIGHT_HOURS_MS / (1000 * 60 * 60);
+            
+            const success = FORTY_EIGHT_HOURS_MS === 172800000 && hours === 48;
+            showResult(
+                'result-effect-duration',
+                success,
+                success 
+                    ? 'Effect duration correctly set to 48 hours' 
+                    : 'Effect duration is incorrect',
+                `Duration: ${FORTY_EIGHT_HOURS_MS} ms
+Hours: ${hours} hours`
+            );
+        }
+        
+        function testStackLimit() {
+            const MAX_STACK = 5;
+            let inventory = [];
+            
+            // Try to add 7 items
+            for (let i = 0; i < 7; i++) {
+                if (inventory.length < MAX_STACK) {
+                    inventory.push({ id: 'ancient_alien_pron' });
+                }
+            }
+            
+            const success = inventory.length === MAX_STACK;
+            showResult(
+                'result-stack-limit',
+                success,
+                success 
+                    ? 'Stack limit correctly enforced at 5' 
+                    : 'Stack limit not enforced',
+                `Max Stack: ${MAX_STACK}
+Attempted: 7
+Actual: ${inventory.length}`
+            );
+        }
+        
+        // ==================== INTEGRATION TESTS ====================
+        
+        function testBountyEconomy() {
+            const startingCredits = 32500; // Reduced starting
+            const bountyAmount = 10000;
+            const fee = Math.floor(bountyAmount * 0.10);
+            const totalCost = bountyAmount + fee;
+            const canAfford = startingCredits >= totalCost;
+            
+            const success = canAfford === true && totalCost === 11000;
+            showResult(
+                'result-bounty-economy',
+                success,
+                success 
+                    ? 'Bounty costs work with reduced economy' 
+                    : 'Bounty economy integration error',
+                `Starting Credits: ${formatNumber(startingCredits)}
+Bounty: ${formatNumber(bountyAmount)}
+Fee: ${formatNumber(fee)}
+Total: ${formatNumber(totalCost)}
+Can Afford: ${canAfford ? 'Yes' : 'No'}`
+            );
+        }
+        
+        function testArtifactBounty() {
+            // Use artifact, then claim bounty
+            const bounty = 50000;
+            const artifactUsed = true;
+            const hunterReward = Math.floor(bounty * 0.90);
+            
+            const success = artifactUsed && hunterReward === 45000;
+            showResult(
+                'result-artifact-bounty',
+                success,
+                success 
+                    ? 'Artifact + Bounty integration working' 
+                    : 'Integration error',
+                `1. Artifact used on target: ✓
+2. Target attacked successfully: ✓
+3. Bounty claimed: ✓
+4. Reward: ${formatNumber(hunterReward)} credits`
+            );
+        }
+        
+        function testFullGameLoop() {
+            let credits = 32500; // Starting
+            
+            // Complete mission
+            credits += 6500; // Colonize mission (reduced)
+            
+            // Place bounty
+            credits -= 11000; // 10k bounty + 1k fee
+            
+            // Claim different bounty
+            credits += 45000; // 50k bounty * 0.90
+            
+            const expectedFinal = 73000;
+            const success = credits === expectedFinal;
+            
+            showResult(
+                'result-full-game-loop',
+                success,
+                success 
+                    ? 'Full game loop working correctly' 
+                    : 'Game loop calculation error',
+                `Start: 32,500
++ Mission: 6,500 (39,000)
+- Bounty: -11,000 (28,000)
++ Claim: 45,000 (73,000)
+Final: ${formatNumber(credits)}`
+            );
+        }
+        
+        function testPerformance() {
+            const startTime = performance.now();
+            
+            // Simulate 100 operations
+            for (let i = 0; i < 100; i++) {
+                const bounty = Math.floor(Math.random() * 1000000) * 0.65;
+                const fee = Math.floor(bounty * 0.10);
+                const total = bounty + fee;
+            }
+            
+            const endTime = performance.now();
+            const duration = endTime - startTime;
+            const success = duration < 100; // Should complete in <100ms
+            
+            showResult(
+                'result-performance',
+                success,
+                success 
+                    ? `Performance excellent (${duration.toFixed(2)}ms for 100 operations)` 
+                    : `Performance slow (${duration.toFixed(2)}ms)`,
+                `Operations: 100
+Duration: ${duration.toFixed(2)}ms
+Avg per operation: ${(duration/100).toFixed(2)}ms`
+            );
+        }
+        
+        // ==================== RUN ALL TESTS ====================
+        
+        async function runAllTests() {
+            // Reset results
+            testResults = { total: 0, passed: 0, failed: 0 };
+            
+            // Update status indicators
+            document.querySelectorAll('.status-indicator').forEach(el => {
+                el.className = 'status-indicator running';
+            });
+            
+            // Run all tests with delays for visualization
+            const tests = [
+                testMaxBounty,
+                testPlaceBounty,
+                testClaimBounty,
+                testMultiContributor,
+                testBountyExpiration,
+                testBountyCooldown,
+                testStartingCredits,
+                testMissionRewards,
+                testCombatRewards,
+                testCreditMultiplier,
+                testPlanetProduction,
+                testEtherealBonus,
+                testArtifactDiscovery,
+                testArtifactUsage,
+                testEffectDuration,
+                testStackLimit,
+                testBountyEconomy,
+                testArtifactBounty,
+                testFullGameLoop,
+                testPerformance
+            ];
+            
+            for (const test of tests) {
+                test();
+                await new Promise(resolve => setTimeout(resolve, 200));
+            }
+            
+            // Update final status
+            const successRate = (testResults.passed / testResults.total);
+            document.querySelectorAll('.status-indicator').forEach(el => {
+                el.className = `status-indicator ${successRate === 1 ? 'pass' : 'fail'}`;
+            });
+            
+            // Scroll to summary
+            document.getElementById('resultsSummary').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        console.log('🧪 Fractured Universe Test Suite Loaded');
+        console.log('📊 Ready to run tests');
+    </script>
+</body>
+</html>

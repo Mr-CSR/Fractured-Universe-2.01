@@ -1,0 +1,331 @@
+<!-- ==================== BOUNTIES BUTTON INTEGRATION PATCH ==================== -->
+<!-- PASTE THIS ENTIRE SECTION INTO YOUR index.html -->
+
+<!-- STEP 1: ADD TO NAVIGATION MENU -->
+<!-- Find your left panel or navigation menu and add this button: -->
+
+<div style="padding: 12px; margin-top: 20px;">
+    <button class="scout-btn" onclick="showBountiesPanel()" style="background: linear-gradient(135deg, #ffaa00, #cc8800); position: relative;">
+        🎯 BOUNTIES
+        <span id="bountyNavBadge" style="
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            min-width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #ff3366, #cc1144);
+            border-radius: 12px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 0 8px;
+            box-shadow: 0 0 15px rgba(255, 51, 102, 0.8);
+            animation: pulseBadge 2s ease-in-out infinite;
+        ">0</span>
+    </button>
+</div>
+
+<!-- STEP 2: ADD BOUNTIES PANEL (Add this near your other panels/modals) -->
+
+<div id="bountiesPanel" style="
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 1200px;
+    max-height: 90vh;
+    background: var(--bg-secondary);
+    border: 2px solid var(--accent-warning);
+    border-radius: 16px;
+    padding: 30px;
+    z-index: 10000;
+    overflow-y: auto;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.8);
+">
+    <!-- Close Button -->
+    <button onclick="hideBountiesPanel()" style="
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 51, 102, 0.2);
+        border: 1px solid var(--accent-danger);
+        color: var(--accent-danger);
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 700;
+    ">✕ Close</button>
+    
+    <!-- Title -->
+    <h2 style="
+        font-family: 'Orbitron', sans-serif;
+        font-size: 32px;
+        margin-bottom: 30px;
+        background: linear-gradient(135deg, gold, orange);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    ">🎯 Active Bounties</h2>
+    
+    <!-- Statistics -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px;">
+        <div style="background: rgba(255, 170, 0, 0.1); border: 2px solid var(--accent-warning); border-radius: 8px; padding: 20px; text-align: center;">
+            <div id="bountyStatTotal" style="font-size: 36px; font-weight: 900; font-family: 'Orbitron', sans-serif; color: var(--accent-warning);">0</div>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">ACTIVE BOUNTIES</div>
+        </div>
+        <div style="background: rgba(255, 170, 0, 0.1); border: 2px solid var(--accent-warning); border-radius: 8px; padding: 20px; text-align: center;">
+            <div id="bountyStatValue" style="font-size: 36px; font-weight: 900; font-family: 'Orbitron', sans-serif; color: gold;">0</div>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">TOTAL CREDITS</div>
+        </div>
+        <div style="background: rgba(255, 170, 0, 0.1); border: 2px solid var(--accent-warning); border-radius: 8px; padding: 20px; text-align: center;">
+            <div id="bountyStatHighest" style="font-size: 36px; font-weight: 900; font-family: 'Orbitron', sans-serif; color: gold;">0</div>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">HIGHEST BOUNTY</div>
+        </div>
+    </div>
+    
+    <!-- Controls -->
+    <div style="margin-bottom: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <button onclick="filterBounties('all')" id="filterAll" class="filter-btn" style="
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--accent-primary), #0088cc);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        ">All Bounties</button>
+        
+        <button onclick="filterBounties('high')" id="filterHigh" class="filter-btn" style="
+            padding: 10px 20px;
+            background: rgba(0, 217, 255, 0.2);
+            border: 1px solid var(--accent-primary);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-weight: 700;
+            cursor: pointer;
+        ">High Value (100k+)</button>
+        
+        <button onclick="filterBounties('mine')" id="filterMine" class="filter-btn" style="
+            padding: 10px 20px;
+            background: rgba(0, 217, 255, 0.2);
+            border: 1px solid var(--accent-primary);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-weight: 700;
+            cursor: pointer;
+        ">My Bounties</button>
+        
+        <input type="text" id="bountySearch" placeholder="Search player..." onkeyup="searchBounties(this.value)" style="
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-primary);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 14px;
+        ">
+    </div>
+    
+    <!-- Bounties List -->
+    <div id="bountiesListContainer"></div>
+    
+    <!-- Empty State -->
+    <div id="bountiesEmptyState" style="display: none; text-align: center; padding: 60px 20px;">
+        <div style="font-size: 64px; margin-bottom: 20px;">🎯</div>
+        <h3 style="color: var(--text-secondary); margin-bottom: 12px;">No Active Bounties</h3>
+        <p style="color: var(--text-muted);">No bounties match your filters.</p>
+    </div>
+</div>
+
+<!-- Overlay -->
+<div id="bountiesOverlay" onclick="hideBountiesPanel()" style="
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+"></div>
+
+<!-- STEP 3: ADD JAVASCRIPT FUNCTIONS -->
+<script>
+// Bounties Display Functions
+let currentBountyFilter = 'all';
+
+function showBountiesPanel() {
+    document.getElementById('bountiesPanel').style.display = 'block';
+    document.getElementById('bountiesOverlay').style.display = 'block';
+    updateBountiesDisplay();
+}
+
+function hideBountiesPanel() {
+    document.getElementById('bountiesPanel').style.display = 'none';
+    document.getElementById('bountiesOverlay').style.display = 'none';
+}
+
+function updateBountiesDisplay() {
+    if (typeof bountySystem === 'undefined') {
+        console.warn('Bounty system not loaded');
+        return;
+    }
+    
+    const bounties = bountySystem.getActiveBounties();
+    
+    // Update statistics
+    document.getElementById('bountyStatTotal').textContent = bounties.length;
+    
+    const totalValue = bounties.reduce((sum, b) => sum + b.totalReward, 0);
+    document.getElementById('bountyStatValue').textContent = formatNumber(totalValue);
+    
+    const highest = bounties.length > 0 ? Math.max(...bounties.map(b => b.totalReward)) : 0;
+    document.getElementById('bountyStatHighest').textContent = formatNumber(highest);
+    
+    // Update nav badge
+    const badge = document.getElementById('bountyNavBadge');
+    if (bounties.length > 0) {
+        badge.textContent = bounties.length;
+        badge.style.display = 'flex';
+    } else {
+        badge.style.display = 'none';
+    }
+    
+    // Display bounties
+    displayBountiesList(bounties);
+}
+
+function displayBountiesList(bounties) {
+    const container = document.getElementById('bountiesListContainer');
+    const emptyState = document.getElementById('bountiesEmptyState');
+    
+    // Apply filter
+    let filtered = bounties;
+    if (currentBountyFilter === 'high') {
+        filtered = bounties.filter(b => b.totalReward >= 100000);
+    } else if (currentBountyFilter === 'mine' && typeof currentUser !== 'undefined') {
+        filtered = bounties.filter(b => 
+            b.contributors.some(c => c.username === currentUser.username)
+        );
+    }
+    
+    // Apply search
+    const searchTerm = document.getElementById('bountySearch').value.toLowerCase();
+    if (searchTerm) {
+        filtered = filtered.filter(b => b.target.toLowerCase().includes(searchTerm));
+    }
+    
+    // Sort by value
+    filtered.sort((a, b) => b.totalReward - a.totalReward);
+    
+    if (filtered.length === 0) {
+        container.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+    }
+    
+    container.style.display = 'block';
+    emptyState.style.display = 'none';
+    
+    // Build HTML
+    container.innerHTML = filtered.map(bounty => {
+        const timeLeft = bounty.expiresAt - Date.now();
+        const daysLeft = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+        const hoursLeft = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const hunterReward = Math.floor(bounty.totalReward * 0.90);
+        const isMega = bounty.totalReward >= 1000000;
+        
+        return `
+            <div style="
+                background: linear-gradient(135deg, rgba(255, 170, 0, 0.1), rgba(204, 119, 0, 0.05));
+                border: 2px solid var(--accent-warning);
+                border-radius: 12px;
+                padding: 24px;
+                margin-bottom: 16px;
+                position: relative;
+                transition: all 0.3s;
+            " onmouseover="this.style.borderColor='gold'; this.style.boxShadow='0 0 30px rgba(255, 170, 0, 0.5)'" 
+               onmouseout="this.style.borderColor='var(--accent-warning)'; this.style.boxShadow='none'">
+                
+                ${isMega ? '<div style="position: absolute; top: 16px; right: 16px; background: linear-gradient(135deg, gold, orange); color: black; padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: 900;">⭐ MEGA BOUNTY</div>' : ''}
+                
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                    <div style="flex: 1;">
+                        <div style="display: inline-block; background: linear-gradient(135deg, var(--accent-danger), #cc1144); padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 2px; margin-bottom: 8px;">WANTED</div>
+                        <div style="font-size: 28px; font-weight: 900; font-family: 'Orbitron', sans-serif; color: var(--text-primary);">${bounty.target}</div>
+                        ${bounty.reason ? `<div style="color: var(--text-secondary); font-size: 14px; font-style: italic; margin-top: 6px;">"${bounty.reason}"</div>` : ''}
+                    </div>
+                    
+                    <div style="background: rgba(0, 0, 0, 0.4); border: 2px solid gold; border-radius: 8px; padding: 16px 24px; text-align: right; min-width: 200px;">
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-secondary); margin-bottom: 6px;">Total Bounty</div>
+                        <div style="font-size: 32px; font-weight: 900; font-family: 'Orbitron', sans-serif; background: linear-gradient(135deg, gold, orange); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">${formatNumber(bounty.totalReward)}</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">Hunter gets: ${formatNumber(hunterReward)}</div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 24px; padding: 16px 0; border-top: 1px solid var(--border-secondary); font-size: 14px;">
+                    <div><span style="color: var(--text-secondary);">👥</span> <strong>${bounty.contributors.length}</strong> Contributors</div>
+                    <div><span style="color: var(--text-secondary);">⏰</span> <strong>${daysLeft}d ${hoursLeft}h</strong> Remaining</div>
+                    <div><span style="color: var(--text-secondary);">💰</span> <strong>${formatNumber(hunterReward)}</strong> Reward</div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function filterBounties(filter) {
+    currentBountyFilter = filter;
+    
+    // Update button styles
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.style.background = 'rgba(0, 217, 255, 0.2)';
+        btn.style.border = '1px solid var(--accent-primary)';
+    });
+    
+    const activeBtn = document.getElementById('filter' + filter.charAt(0).toUpperCase() + filter.slice(1));
+    if (activeBtn) {
+        activeBtn.style.background = 'linear-gradient(135deg, var(--accent-primary), #0088cc)';
+        activeBtn.style.border = 'none';
+    }
+    
+    if (typeof bountySystem !== 'undefined') {
+        displayBountiesList(bountySystem.getActiveBounties());
+    }
+}
+
+function searchBounties(term) {
+    if (typeof bountySystem !== 'undefined') {
+        displayBountiesList(bountySystem.getActiveBounties());
+    }
+}
+
+// Auto-refresh bounties every 30 seconds
+setInterval(() => {
+    const panel = document.getElementById('bountiesPanel');
+    if (panel && panel.style.display !== 'none') {
+        updateBountiesDisplay();
+    }
+}, 30000);
+
+console.log('✅ Bounties Display UI loaded');
+</script>
+
+<!-- STEP 4: ADD CSS ANIMATION -->
+<style>
+@keyframes pulseBadge {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px rgba(255, 51, 102, 0.8);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px rgba(255, 51, 102, 1);
+    }
+}
+</style>
+
+<!-- ==================== END OF BOUNTIES BUTTON INTEGRATION ==================== -->

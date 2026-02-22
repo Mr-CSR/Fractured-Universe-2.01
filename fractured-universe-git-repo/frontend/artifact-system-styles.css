@@ -1,0 +1,200 @@
+/* ==================== ARTIFACT SYSTEM STYLES ==================== */
+
+/* Artifact Cards */
+.artifact-card {
+    background: var(--bg-tertiary);
+    border: 2px solid var(--border-secondary);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.artifact-card:hover {
+    border-color: var(--accent-warning);
+    box-shadow: 0 0 30px rgba(255, 149, 0, 0.4);
+    transform: translateY(-4px);
+}
+
+.artifact-card.legendary {
+    border-color: rgba(255, 215, 0, 0.5);
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(255, 140, 0, 0.05));
+}
+
+.artifact-card.legendary:hover {
+    border-color: gold;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+}
+
+.artifact-image {
+    width: 80px;
+    height: 80px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    border: 2px solid var(--accent-warning);
+    box-shadow: 0 0 20px rgba(255, 149, 0, 0.3);
+    flex-shrink: 0;
+}
+
+.artifact-info {
+    flex: 1;
+}
+
+.artifact-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin-bottom: 6px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.artifact-name.legendary {
+    background: linear-gradient(135deg, gold, orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.artifact-quantity {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+/* Active Effects */
+.effect-card {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-secondary);
+    border-left: 4px solid var(--accent-danger);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+    animation: effectPulse 3s ease-in-out infinite;
+}
+
+@keyframes effectPulse {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(255, 51, 102, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 51, 102, 0.6);
+    }
+}
+
+.effect-card.debuff {
+    border-left-color: var(--accent-danger);
+    background: rgba(255, 51, 102, 0.05);
+}
+
+.effect-card.buff {
+    border-left-color: var(--accent-success);
+    background: rgba(0, 255, 136, 0.05);
+}
+
+.effect-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.effect-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+.effect-timer {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-warning);
+    background: rgba(255, 149, 0, 0.2);
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.effect-description {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+.effect-source {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Inventory Grid */
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+/* Rarity Colors */
+.rarity-common {
+    color: #9d9d9d;
+}
+
+.rarity-uncommon {
+    color: #00ff88;
+}
+
+.rarity-rare {
+    color: #00d9ff;
+}
+
+.rarity-epic {
+    color: #9d4dff;
+}
+
+.rarity-legendary {
+    background: linear-gradient(135deg, gold, orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Artifact Discovery Animation */
+@keyframes artifactDiscover {
+    0% {
+        transform: scale(0.5) rotate(-180deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2) rotate(0deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.artifact-discover-animation {
+    animation: artifactDiscover 0.8s ease-out;
+}
+
+/* Inventory Badge */
+.inventory-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--accent-warning), #cc7700);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 8px;
+    box-shadow: 0 0 15px rgba(255, 149, 0, 0.6);
+    border: 2px solid var(--bg-primary);
+}
